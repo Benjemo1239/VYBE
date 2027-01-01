@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11101b">
+  <title>VYBE – Make your life a game</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#">
+        <span class="brand-icon">V</span>
+        VYBE
+      </a>
+
+      <div class="nav-label">MENU</div>
+      <nav>
+        <button class="nav-item active" data-page="home">⌂ <span>Home</span></button>
+        <button class="nav-item" data-page="quests">◎ <span>Quests</span></button>
+        <button class="nav-item" data-page="progress">↗ <span>Progress</span></button>
+        <button class="nav-item" data-page="social">♧ <span>Social</span></button>
+        <button class="nav-item" data-page="profile">◉ <span>Profile</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="nav-item" id="themeToggle">☼ <span>Light Mode</span></button>
+        <div class="version">VYBE v0.1.0</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">YOUR PERSONAL SPACE</div>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="top-actions">
+          <div class="coin-pill">🪙 <span id="coinCount">120</span></div>
+          <div class="avatar">B</div>
+        </div>
+      </header>
+
+      <section id="homePage" class="page">
+        <section class="welcome">
+          <div>
+            <div class="eyebrow">WELCOME BACK</div>
+            <h2>Ready to level up?</h2>
+            <p>Jeder kleine Schritt bringt dich weiter.</p>
+          </div>
+          <div class="welcome-symbol">✦</div>
+        </section>
+
+        <section class="stats-grid">
+          <article class="stat-card level-card">
+            <div class="stat-top"><span>PLAYER LEVEL</span><span>✦</span></div>
+            <div class="level-number">01</div>
+            <div class="stat-caption">Beginner</div>
+            <div class="progress-track"><div id="levelProgress" class="progress-fill"></div></div>
+            <div class="progress-label"><span id="xpText">0 / 100 XP</span><span>LEVEL 2</span></div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top"><span>TOTAL XP</span><span>⚡</span></div>
+            <div class="stat-number" id="totalXp">0</div>
+            <div class="stat-caption">Experience points</div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top"><span>COMPLETED</span><span>✓</span></div>
+            <div class="stat-number" id="completedCount">0</div>
+            <div class="stat-caption">Quests completed</div>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <div class="panel quest-panel">
+            <div class="section-heading">
+              <div>
+                <div class="eyebrow">YOUR DAILY GOALS</div>
+                <h3>Active Quests</h3>
+              </div>
+              <button class="text-button" data-page="quests">View all →</button>
+            </div>
+            <div id="homeQuestList" class="quest-list"></div>
+            <button class="primary-button full-button" id="addQuestButton">+ Create new quest</button>
+          </div>
+
+          <div class="panel side-panel">
+            <div class="eyebrow">YOUR JOURNEY</div>
+            <h3>Keep moving.</h3>
+            <p class="muted">Dein Fortschritt entsteht durch die Dinge, die du jeden Tag angehst.</p>
+            <div class="journey-icon">🚀</div>
+            <div class="mini-stat"><span>Dein Level</span><strong id="miniLevel">1</strong></div>
+            <div class="mini-stat"><span>Gesammelte Coins</span><strong id="miniCoins">120</strong></div>
+          </div>
+        </section>
+      </section>
+
+      <section id="questsPage" class="page hidden">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">TAKE ACTION</div>
+            <h2>Your Quests</h2>
+            <p class="muted">Deine Aufgaben. Dein Tempo. Dein Fortschritt.</p>
+          </div>
+          <button class="primary-button" id="addQuestButton2">+ New Quest</button>
+        </div>
+        <div id="allQuestList" class="quest-list large-list"></div>
+      </section>
+
+      <section id="progressPage" class="page hidden">
+        <div class="eyebrow">YOUR DEVELOPMENT</div>
+        <h2>Your Progress</h2>
+        <div class="stats-grid progress-stats">
+          <article class="stat-card"><div class="stat-top">TOTAL XP</div><div class="stat-number" id="progressXp">0</div></article>
+          <article class="stat-card"><div class="stat-top">LEVEL</div><div class="stat-number" id="progressLevel">1</div></article>
+          <article class="stat-card"><div class="stat-top">COMPLETED QUESTS</div><div class="stat-number" id="progressCompleted">0</div></article>
+        </div>
+        <div class="panel">
+          <h3>Level progression</h3>
+          <div class="progress-track big-track"><div id="progressBar" class="progress-fill"></div></div>
+          <p class="muted" id="progressDescription">0 / 100 XP bis Level 2</p>
+        </div>
+      </section>
+
+      <section id="socialPage" class="page hidden">
+        <div class="eyebrow">PLAY TOGETHER</div>
+        <h2>Social</h2>
+        <div class="panel empty-state">
+          <div class="empty-icon">♧</div>
+          <h3>Your community is coming.</h3>
+          <p class="muted">Freunde, Squads, Chats und Ranglisten kommen in einem späteren Update.</p>
+        </div>
+      </section>
+
+      <section id="profilePage" class="page hidden">
+        <div class="eyebrow">YOUR IDENTITY</div>
+        <h2>Your Profile</h2>
+        <div class="panel profile-card">
+          <div class="profile-avatar">B</div>
+          <h3>VYBE Player</h3>
+          <p class="muted">Level <span id="profileLevel">1</span> · Beginner</p>
+          <div class="mini-stat"><span>Total XP</span><strong id="profileXp">0</strong></div>
+          <div class="mini-stat"><span>Coins</span><strong id="profileCoins">120</strong></div>
+          <div class="mini-stat"><span>Completed quests</span><strong id="profileCompleted">0</strong></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="questDialog">
+    <form id="questForm">
+      <div class="dialog-heading">
+        <div><div class="eyebrow">NEW CHALLENGE</div><h2>Create a quest</h2></div>
+        <button type="button" class="close-button" id="closeDialog">×</button>
+      </div>
+      <label for="questName">Quest name</label>
+      <input id="questName" maxlength="60" placeholder="z. B. 20 Minuten lernen" required>
+      <label for="questCategory">Category</label>
+      <select id="questCategory">
+        <option>Learning</option>
+        <option>Sport</option>
+        <option>Household</option>
+        <option>Creativity</option>
+        <option>Personal</option>
+        <option>Other</option>
+      </select>
+      <label for="questDifficulty">Difficulty</label>
+      <select id="questDifficulty">
+        <option value="easy">Easy · 20 XP</option>
+        <option value="normal" selected>Normal · 50 XP</option>
+        <option value="hard">Hard · 100 XP</option>
+        <option value="challenge">Challenge · 200 XP</option>
+      </select>
+      <button class="primary-button full-button" type="submit">Create quest</button>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+</body>
+</html>
